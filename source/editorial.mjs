@@ -22,6 +22,7 @@ export function announcement() {
     <span class="sr-only">${items.join(". ")}.</span>
     <div class="ribbon-window" aria-hidden="true"><div class="ribbon-track">${run.repeat(6)}</div></div>
     <span class="ribbon-static" aria-hidden="true">${items.map(item=>`<span>${item}</span>`).join("")}</span>
+    <button type="button" class="motion-toggle" hidden>Play animations</button>
     <button type="button" class="ribbon-toggle" aria-label="Pause announcements" hidden>${icon("player-pause")}</button>
   </aside>`;
 }

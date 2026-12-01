@@ -5,6 +5,7 @@ const selectionKey = "rawasi-soft-structure-quantities-v2";
 const noteKey = "rawasi-soft-structure-notes-v1";
 const deliveryKey = "rawasi-soft-structure-location-v1";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const motionAllowed = () => !reduced.matches || document.body.classList.contains("motion-enabled");
 const params = new URLSearchParams(location.search);
 function whatsappUrl(message) {
   return "https://wa.me/"+document.body.dataset.whatsapp+"?text="+encodeURIComponent(message);
@@ -351,6 +352,18 @@ $$(".segments,.gallery-choices").forEach(group=>{
 const ribbon = $(".notice-ribbon");
 if (ribbon) {
   const toggle = ribbon.querySelector(".ribbon-toggle");
+  const motionToggle = ribbon.querySelector(".motion-toggle");
+  function updateMotionControl() {
+    motionToggle.hidden = !reduced.matches;
+    motionToggle.textContent = document.body.classList.contains("motion-enabled") ? "Reduce animations" : "Play animations";
+  }
+  motionToggle.addEventListener("click", () => {
+    document.body.classList.toggle("motion-enabled");
+    updateMotionControl();
+    document.dispatchEvent(new Event("motion-preference-change"));
+  });
+  reduced.addEventListener("change", updateMotionControl);
+  updateMotionControl();
   toggle.hidden = false;
   ribbon.classList.add("is-ready");
   toggle.addEventListener("click", () => {
@@ -399,7 +412,11 @@ if (deck) {
   }, { threshold: .3 });
   deckObserver.observe(noteSection);
   reduced.addEventListener("change", event => {
-    if (event.matches) pauseNotes();
+    if (event.matches && !motionAllowed()) pauseNotes();
+  });
+  document.addEventListener("motion-preference-change", () => {
+    playing = motionAllowed();
+    updatePlayback();
   });
 
   function showNote(direction) {
@@ -414,7 +431,7 @@ if (deck) {
     });
     const active = cards[current];
     counter.textContent = (current + 1) + " of " + cards.length;
-    if (direction && !reduced.matches) {
+    if (direction && motionAllowed()) {
       previous.animate([
         { zIndex: 4, transform: "translateX(0) rotate(0)", opacity: 1 },
         { zIndex: 4, transform: "translateX(" + (-direction * 30) + "%) rotate(" + (-direction * 7) + "deg) scale(.92)", opacity: 0 }

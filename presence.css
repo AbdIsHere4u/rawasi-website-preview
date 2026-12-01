@@ -69,3 +69,17 @@
  .chair-matrix thead th { padding-bottom:12px; }
  .note-tools { gap:9px; }
 }
+.motion-toggle { flex:none; padding:10px 16px; min-height:48px; color:#fff8e5; text-decoration:underline; text-underline-offset:4px; font-weight:600; }
+.motion-toggle:focus-visible { outline-color:#f5dfa6; outline-offset:-4px; }
+@keyframes explicit-ribbon { to { transform:translateX(calc(-100% / 6)); } }
+@keyframes explicit-chair-left { from { transform:scale(1); } to { transform:scale(1.08) translateX(-1%); } }
+@keyframes explicit-chair-right { from { transform:translateX(-50%) scale(1); } to { transform:translateX(-50%) scale(1.08); } }
+@media (prefers-reduced-motion:reduce) {
+  body.motion-enabled .notice-ribbon .ribbon-window { display:block; }
+  body.motion-enabled .notice-ribbon .ribbon-static { display:none; }
+  body.motion-enabled .notice-ribbon .ribbon-toggle { display:grid; }
+  body.motion-enabled .notice-ribbon.is-ready .ribbon-track { animation:explicit-ribbon 16s linear infinite !important; }
+  body.motion-enabled .notice-ribbon.is-paused .ribbon-track { animation-play-state:paused !important; }
+  body.motion-enabled .chair-photo.upholstered img { animation:explicit-chair-left 7s ease-in-out infinite alternate !important; }
+  body.motion-enabled .chair-photo.sling img { animation:explicit-chair-right 7s ease-in-out infinite alternate !important; }
+}
