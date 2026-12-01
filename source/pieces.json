@@ -1,0 +1,54 @@
+{
+  "fold": {
+    "name": "Fold lounge chair",
+    "price": "$1,450",
+    "material": "Velvet and ash",
+    "finish": "Olive with dark timber feet",
+    "description": "Broad upholstered arms fold around a low seat. Two dark ash runners lift the velvet just above the floor.",
+    "wholeAlt": "Low olive velvet lounge chair on two dark wooden runners",
+    "detailAlt": "Two rows of stitching follow the curve of an olive velvet armrest",
+    "surface": "Olive velvet",
+    "room": "Living room",
+    "fit": "Measure the seated depth you like and the doorway the chair will pass through.",
+    "amount": 1450
+  },
+  "ledge": {
+    "name": "Ledge coffee table",
+    "price": "$980",
+    "material": "Travertine",
+    "finish": "Warm ivory stone",
+    "description": "A long oval slab rests on two rounded supports. Horizontal bands in the stone follow the table from end to end.",
+    "wholeAlt": "Oval travertine coffee table on two broad stone supports",
+    "detailAlt": "Fine pores and horizontal mineral layers along a rounded travertine edge",
+    "surface": "Travertine",
+    "room": "Living room",
+    "fit": "Measure the reach from your seat and the walking space around the table.",
+    "amount": 980
+  },
+  "span": {
+    "name": "Span sideboard",
+    "price": "$1,800",
+    "material": "Walnut veneer",
+    "finish": "Natural walnut",
+    "description": "Three flush doors form a continuous stretch of walnut above a recessed plinth. The grain gives each panel its own drawing.",
+    "wholeAlt": "Low walnut sideboard with three flush doors on a recessed plinth",
+    "detailAlt": "Walnut grain wraps a sharply joined corner of the sideboard",
+    "surface": "Walnut",
+    "room": "Living room",
+    "fit": "Measure the wall and allow clearance in front for opening the doors.",
+    "amount": 1800
+  },
+  "arc": {
+    "name": "Arc dining chair",
+    "price": "$420",
+    "material": "Bent ash",
+    "finish": "Red-brown stain",
+    "description": "An open curve of ash sits above a gently hollowed seat. Four slender legs give the chair a light outline at the table.",
+    "wholeAlt": "Red-brown ash dining chair with four curved legs and a bowed backrest",
+    "detailAlt": "Curved ash backrest showing the growth rings beneath its red-brown finish",
+    "surface": "Bent ash",
+    "room": "Dining room",
+    "fit": "Measure the underside of your table and the space behind each chair when pulled out.",
+    "amount": 420
+  }
+}

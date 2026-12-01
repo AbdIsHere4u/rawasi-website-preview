@@ -1,0 +1,71 @@
+/* Homepage composition */
+@media (min-width: 901px) {
+  .campaign { height: min(760px, calc(100svh - var(--header))); min-height: 570px; }
+  .campaign-copy { padding-left: clamp(40px, 6vw, 110px); }
+  .campaign h1 { font-size: clamp(110px, 12vw, 190px); }
+  .campaign-copy p { max-width: 28ch; }
+  .collection .piece-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(50px, 6vw, 100px) clamp(24px, 3vw, 56px); }
+  .collection .piece:nth-child(even) { transform: translateY(clamp(45px, 6vw, 90px)); }
+  .collection { padding-bottom: clamp(130px, 15vw, 220px); }
+  .collection .piece-photo img { aspect-ratio: 1.25; }
+  .collection .piece-label span { font-size: clamp(29px, 3vw, 48px); }
+  .collection .section-head { align-items: end; margin-bottom: 55px; }
+  .collection .section-head h2 { max-width: 8ch; }
+  .collection .section-head p { font-size: 18px; max-width: 26ch; }
+  .room-folio h2 { max-width: 6ch; }
+  .room-folio { padding-top: clamp(100px, 10vw, 160px); padding-bottom: clamp(100px, 10vw, 160px); }
+  .studio-preview { gap: clamp(50px, 8vw, 150px); }
+  .studio-preview-copy h2 { font-size: clamp(70px, 7.4vw, 135px); max-width: 8ch; }
+}
+.collection .piece-photo { background: #e8dfce; }
+.collection .piece-photo img { transition: transform .85s cubic-bezier(.2,.7,.2,1); }
+.collection .piece-label { align-items: baseline; }
+.collection .piece-label small { font-size: 17px; }
+.room-folio { background: #ded6bf; }
+.plate-caption h3 { font-size: clamp(38px, 4vw, 68px); }
+.plate-caption span { border-bottom: 1px solid #74775b; }
+.studio-preview { background: #cfc7a7; }
+.studio-preview-copy p { max-width: 33ch; }
+.studio-preview-image img { width: 100%; object-fit: cover; }
+.chair-study { background: #eeeade; }
+.note-section { background: #303b2e; }
+.notice-ribbon { background: #303b2e; }
+@media (hover:hover) {
+  .collection .piece:hover .piece-photo img { transform: scale(1.045); }
+  .collection .piece:nth-child(even):hover { transform: translateY(clamp(45px, 6vw, 90px)); }
+}
+@media (max-width: 900px) {
+  .collection .section-head p { margin-top: 12px; max-width: 33ch; font-size: 16px; }
+  .collection .piece-label small { font-size: 16px; }
+}
+@media (max-width: 680px) {
+  .campaign-copy p { max-width: 28ch; }
+  .collection .piece-grid { gap: 30px 12px; }
+  .collection .piece-photo img { aspect-ratio: .92; }
+  .collection .piece-label span { font-size: clamp(21px, 5.3vw, 28px); }
+  .collection .piece-label small { font-size: 16px; }
+  .studio-preview-copy h2 { max-width: 11ch; }
+  .studio-preview-image img { aspect-ratio: 1.15; }
+}
+/* Keep each complete object in its frame at every viewport. */
+.collection .piece-photo img { aspect-ratio: 1.34; }
+/* The photographic comparison moves gently as the section comes into view. */
+.plate-caption span { border: 0; }
+.room-plate:hover .plate-caption span, .room-plate:focus-visible .plate-caption span { text-decoration: none; color: #714528; }
+.chair-matrix thead th { padding: 0 0 22px; overflow: hidden; }
+.chair-matrix thead .chair-photo { display:block; width:100%; aspect-ratio:1.2; overflow:hidden; margin-bottom:20px; }
+.chair-matrix thead .chair-photo img { display:block; width:200%; height:100%; max-width:none; object-fit:cover; }
+.chair-photo.sling img { transform:translateX(-50%); }
+.note-tools .note-pause { width:auto; padding:0 16px; border-radius:24px; color:#f9f2dc; font-size:15px; }
+@media (prefers-reduced-motion:no-preference) {
+ .notice-ribbon.is-ready .ribbon-track { animation-duration:16s; }
+ .chair-photo.upholstered img { animation: chair-left 7s ease-in-out infinite alternate; }
+ .chair-photo.sling img { animation: chair-right 7s ease-in-out infinite alternate; }
+ @keyframes chair-left { from { transform:scale(1); } to { transform:scale(1.08) translateX(-1%); } }
+ @keyframes chair-right { from { transform:translateX(-50%) scale(1); } to { transform:translateX(-50%) scale(1.08); } }
+}
+@media (max-width:680px) {
+ .chair-matrix thead .chair-photo { aspect-ratio:.9; margin-bottom:12px; }
+ .chair-matrix thead th { padding-bottom:12px; }
+ .note-tools { gap:9px; }
+}
