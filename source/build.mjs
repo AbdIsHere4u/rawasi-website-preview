@@ -32,7 +32,7 @@ function page(title,desc,current,content) {
 <meta name="theme-color" content="#f8f3e7"><meta name="page-type" content="product"><meta name="site-kind" content="other">
 <title>${title} — Rawasi</title><meta name="description" content="${desc}">
 <link rel="icon" href="assets/favicon.svg"><link rel="preload" as="font" type="font/ttf" href="assets/instrument-regular.ttf" crossorigin>
-<link rel="stylesheet" href="collection.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="lookbook.css"><link rel="stylesheet" href="presence.css"><script defer src="collection.js"></script></head>
+<link rel="stylesheet" href="collection.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="lookbook.css"><link rel="stylesheet" href="presence.css?v=2"><script defer src="collection.js?v=2"></script></head>
 <body id="top" data-whatsapp="${whatsappNumber}">${header(current)}<main id="main">${content}</main>${footer()}
 <script type="application/json" id="catalogue-data">${JSON.stringify(Object.fromEntries(Object.entries(catalogue).map(([id,p])=>[id,{name:p.name,price:p.price,amount:p.amount}])) )}</script>
 </body></html>`;
